@@ -44,12 +44,12 @@ function updatePlayer()
 		if btn(14) or btn(15) or btn(4) then
 			-- first shoot frame
 			shootStartOffset = frame % player.fireRate
-			sfx(0, 1) -- start laser audio on channel 1
+			sfx(0, 10) -- start laser audio on channel 10
 		end
 	end
 	player.shooting = btn(14) or btn(15) or btn(4) -- bumpers or Z
 
-	if (not player.shooting) sfx(-1, 1) -- stop playing channel 1
+	if (not player.shooting) sfx(-1, 10) -- stop playing channel 1
 
 
 	player.stickLeft = {

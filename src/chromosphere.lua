@@ -1,3 +1,11 @@
+include ("src/vector2.lua")
+include ("src/plasma.lua")
+include ("src/player.lua")
+include ("src/payload.lua")
+include ("src/hud.lua")
+include ("src/effects.lua")
+include ("src/enemies.lua")
+
 function _init()
 	-- load palette
 	fetch("src/chromosphere_ingame.pal"):poke(0x5000)
@@ -26,6 +34,7 @@ function initGame()
 	screenBounds = {left = 8, right = 472, top = 8, bottom = 262}
 	frame = 0
 	setupColorTableFromSprite()
+	music(0)
 
 	-- type 2 enemy
 	spawnEnemy(2, 430, 135, 1, 0.03, 30, 0)
@@ -174,41 +183,35 @@ end
 function drawLogo()
 	local left = 10
 	local top = 10
-	local spacing = 5
 	local shadowOffset = 3
-	local c, h, r, o, m, s, p, e = 31, 35, 35, 33, 36, 31, 34, 32
 	-- drop shadow
 	pal(53, 57) -- swap yellow for shade
 	left += shadowOffset
 	top += shadowOffset
-	spr(64, left, top)
-	spr(65, left + spacing + c, top)
-	spr(66, left + spacing * 2 + c + h, top)
-	spr(67, left + spacing * 3 + c + h + r, top)
-	spr(68, left + spacing * 4 + c + h + r + o, top)
-	spr(67, left + spacing * 5 + c + h + r + o + m, top)
-	spr(69, left + spacing * 6 + c + h + r + o + m + o, top)
-	spr(70, left + spacing * 7 + c + h + r + o + m + o + s, top)
-	spr(65, left + spacing * 8 + c + h + r + o + m + o + s + p, top)
-	spr(71, left + spacing * 9 + c + h + r + o + m + o + s + p + h, top)
-	spr(66, left + spacing * 10 + c + h + r + o + m + o + s + p + h + e, top)
-	spr(71, left + spacing * 11 + c + h + r + o + m + o + s + p + h + e + r, top)
+	drawLetters(left, top)
 	-- yellow text
-	pal(53, 53) -- swap yellow for shade
+	pal(53, 53)
 	left -= shadowOffset
 	top -= shadowOffset
-	spr(64, left, top)
-	spr(65, left + spacing + c, top)
-	spr(66, left + spacing * 2 + c + h, top)
-	spr(67, left + spacing * 3 + c + h + r, top)
-	spr(68, left + spacing * 4 + c + h + r + o, top)
-	spr(67, left + spacing * 5 + c + h + r + o + m, top)
-	spr(69, left + spacing * 6 + c + h + r + o + m + o, top)
-	spr(70, left + spacing * 7 + c + h + r + o + m + o + s, top)
-	spr(65, left + spacing * 8 + c + h + r + o + m + o + s + p, top)
-	spr(71, left + spacing * 9 + c + h + r + o + m + o + s + p + h, top)
-	spr(66, left + spacing * 10 + c + h + r + o + m + o + s + p + h + e, top)
-	spr(71, left + spacing * 11 + c + h + r + o + m + o + s + p + h + e + r, top)
+	drawLetters(left, top)
+end
+
+function drawLetters(left, top)
+	local spacing = 5
+	local c, h, r, o, m, s, p, e = 31, 35, 35, 33, 36, 31, 34, 32
+	local timeStep = 400
+	if (frame % timeStep == 5) spr(64, left, top)
+	if (frame % timeStep == 10) spr(65, left + spacing + c, top)
+	if (frame % timeStep == 15) spr(66, left + spacing * 2 + c + h, top)
+	if (frame % timeStep == 20) spr(67, left + spacing * 3 + c + h + r, top)
+	if (frame % timeStep == 25) spr(68, left + spacing * 4 + c + h + r + o, top)
+	if (frame % timeStep == 30) spr(67, left + spacing * 5 + c + h + r + o + m, top)
+	if (frame % timeStep == 35) spr(69, left + spacing * 6 + c + h + r + o + m + o, top)
+	if (frame % timeStep == 40) spr(70, left + spacing * 7 + c + h + r + o + m + o + s, top)
+	if (frame % timeStep == 45) spr(65, left + spacing * 8 + c + h + r + o + m + o + s + p, top)
+	if (frame % timeStep == 50) spr(71, left + spacing * 9 + c + h + r + o + m + o + s + p + h, top)
+	if (frame % timeStep == 55) spr(66, left + spacing * 10 + c + h + r + o + m + o + s + p + h + e, top)
+	if (frame % timeStep == 60) spr(71, left + spacing * 11 + c + h + r + o + m + o + s + p + h + e + r, top)
 end
 
 function testSpawns()
